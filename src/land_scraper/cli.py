@@ -17,7 +17,7 @@ from land_scraper.engine import ScrapeEngine
 from land_scraper.models import FetchMode, ScrapeConfig
 from land_scraper.storage import ListingFilter, ListingStorage
 
-console = Console()
+console = Console(emoji=False)
 
 _SORT_CHOICES = [
     "recent",
