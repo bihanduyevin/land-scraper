@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Structured Land Directory</title>
+  <link rel="next" href="https://structured.test/search?page=2">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "RealEstateListing",
+          "sku": "JL-500",
+          "name": "40 Acre Mountain Meadow",
+          "url": "https://structured.test/parcels/jl-500",
+          "description": "High-elevation meadow surrounded by national forest.",
+          "datePosted": "2026-04-01",
+          "lotSize": {"@type": "QuantitativeValue", "value": 40, "unitText": "acres"},
+          "offers": {
+            "@type": "Offer",
+            "price": "525000",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@type": "RealEstateAgent",
+              "name": "Mark Rivera",
+              "telephone": "406-555-0142",
+              "email": "mark@mountainrealty.test",
+              "worksFor": {"@type": "Organization", "name": "Big Sky Realty"}
+            }
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "880 Pine Summit Trl",
+            "addressLocality": "Whitefish",
+            "addressRegion": "Montana",
+            "postalCode": "59937",
+            "addressCountry": "US"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 48.4111,
+            "longitude": -114.3353
+          },
+          "image": [
+            "https://structured.test/img/500-a.jpg",
+            "https://structured.test/img/500-b.jpg"
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <h1>Mountain Land Directory</h1>
+</body>
+</html>
