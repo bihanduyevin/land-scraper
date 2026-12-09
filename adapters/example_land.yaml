@@ -1,0 +1,90 @@
+# =============================================================================
+# Example Land & Real Estate Site Adapter Recipe
+# =============================================================================
+# Drop any *.yaml file into the `adapters/` directory and `land-scraper` will
+# automatically load it and match incoming URLs against `domains`.
+#
+# Selector syntax:
+#   - Standard CSS selector          -> extracts cleaned text content
+#   - `selector::attr(href)`         -> extracts the `href` attribute
+#   - `selector::text`               -> explicitly extracts text content
+#   - `sel1 || sel2` (or YAML list)  -> tries fallback selectors in order
+# =============================================================================
+
+name: example_land
+
+# Hostnames automatically routed to this adapter (subdomains match too)
+domains:
+  - exampleland.test
+  - listings.exampleland.test
+
+# When true, Schema.org JSON-LD and OpenGraph metadata are parsed as a fallback
+# to fill any fields not captured by CSS selectors below.
+use_jsonld: true
+
+# -----------------------------------------------------------------------------
+# Search Results Page Selectors
+# -----------------------------------------------------------------------------
+search:
+  # Selector matching each listing card on a search results page
+  card_selector: "article.listing-card"
+
+  # Selector pointing to the next-page anchor's href attribute
+  next_page_selector: "nav.pagination a.next-page::attr(href)"
+
+  # Canonical listing fields extracted from each card
+  fields:
+    url: "a.listing-link::attr(href)"
+    external_id: "::attr(data-listing-id)"
+    title: "h2.listing-title"
+    price: ".listing-price"
+    acreage: ".listing-acreage"
+    location: ".listing-location"
+    property_type: ".listing-type"
+    status: ".listing-status"
+    image_urls: "img.listing-thumb::attr(src)"
+
+  # Arbitrary site-specific fields stored in `listing.extra`
+  extra:
+    featured_badge: ".badge-featured"
+
+# -----------------------------------------------------------------------------
+# Property Detail Page Selectors
+# -----------------------------------------------------------------------------
+detail:
+  fields:
+    external_id: ".meta-listing-id"
+    title: "h1.property-title"
+    price: ".detail-price"
+    acreage: ".detail-acreage"
+    building_sqft: ".detail-building-sqft"
+    bedrooms: ".detail-beds"
+    bathrooms: ".detail-baths"
+    property_type: ".detail-type"
+    status: ".detail-status"
+    date_listed: ".detail-listed-date"
+    location: ".detail-full-address"
+    county: ".detail-county"
+    description: ".property-description"
+    map_url: "a.google-maps-link::attr(href)"
+    image_urls: ".photo-gallery img::attr(src)"
+
+    # Listing agent / brokerage contact details
+    agent_name: ".agent-card .agent-name"
+    agent_brokerage: ".agent-card .agent-brokerage"
+    agent_phone: ".agent-card .agent-phone"
+    agent_email: ".agent-card a.agent-email::attr(href)"
+    agent_profile_url: ".agent-card a.agent-profile::attr(href)"
+
+  # Key-value property facts table:
+  # Automatically maps Zoning, APN/Parcel Number, Annual Taxes, Utilities,
+  # Road Access, County, and MLS ID into canonical fields; unmapped rows go to `extra`.
+  spec_table:
+    row_selector: "table.property-specs tr"
+    key_selector: "th"
+    value_selector: "td"
+
+  # Arbitrary extra fields captured from the detail page
+  extra:
+    school_district: ".detail-school-district"
+    hoa_fee: ".detail-hoa"
